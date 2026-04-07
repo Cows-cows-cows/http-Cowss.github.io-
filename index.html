@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@Cows - Signal Distorted</title>
+  <style>
+    :root {
+      --red: #ff3333;
+      --dark: #0a001f;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0a001f url('https://cdn.saucepan.ai/images/88380f48-0c54-457f-ade9-0b4524cfeb00/highres') no-repeat center center fixed;
+      background-size: cover;
+      color: #e0d0ff;
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 0, 20, 0.75);
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(transparent 0px, transparent 2px, rgba(255,255,255,0.04) 2px, rgba(255,255,255,0.04) 4px);
+      z-index: 9999;
+      pointer-events: none;
+      animation: flicker 0.2s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.96; }
+      100% { opacity: 1; }
+    }
+
+    /* Scrolling ticker */
+    .ticker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(80, 0, 20, 0.98);
+      color: #ffdddd;
+      font-size: 1.2em;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px 0;
+      z-index: 100;
+      overflow: hidden;
+      border-bottom: 3px solid #f00;
+      box-shadow: 0 4px 20px #f00;
+      white-space: nowrap;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 40s linear infinite;
+      text-shadow: 0 0 10px #f00;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 90px auto 40px;
+      padding: 40px 30px;
+      background: rgba(15, 5, 35, 0.95);
+      border: 3px solid #a040ff;
+      box-shadow: 0 0 50px rgba(180, 40, 255, 0.6);
+      border-radius: 12px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile-pic {
+      display: block;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 25px;
+      border: 8px solid #f00;
+      border-radius: 50%;
+      box-shadow: 0 0 40px #f00, 0 0 70px rgba(255, 50, 50, 0.8);
+      object-fit: cover;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.8em;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px #f00, 3px 3px 0 #00ffff, -3px -3px 0 #ffff00;
+      animation: glitch 1.5s infinite alternate;
+      color: #ffdddd;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(4px, -3px); }
+      100% { transform: translate(0); }
+    }
+
+    .followers {
+      text-align: center;
+      font-size: 1.4em;
+      color: #ffaaaa;
+      margin: 15px 0 25px;
+      text-shadow: 0 0 10px #f00;
+    }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: fit-content;
+      margin: 15px auto;
+      padding: 16px 40px;
+      color: #ffdddd;
+      font-size: 1.25em;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      border: 3px solid #f00;
+      border-radius: 8px;
+      box-shadow: 0 0 25px #f00;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px #f00;
+    }
+
+    .join-btn { background: #900; }
+    .kofi-btn { background: #ff5e00; border-color: #ffaa00; }
+    .insta-btn { background: #c13584; border-color: #e1306c; }
+
+    .bio {
+      background: rgba(40, 0, 60, 0.8);
+      padding: 25px;
+      border-left: 6px solid #ff3366;
+      line-height: 1.7;
+      margin: 30px 0;
+    }
+
+    .warning {
+      background: rgba(80, 0, 20, 0.95);
+      border: 2px solid #ff3366;
+      padding: 20px;
+      margin: 30px 0;
+      color: #ffdddd;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scrolling Ticker -->
+  <div class="ticker">
+    <div class="ticker-text">
+      THIS IS NOT A TEST • THE COW MAN HAS BEEN RELEASED • THIS IS NOT A TEST • THE COW MAN HAS BEEN RELEASED • 
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>@COWS 📼 SIGNAL DISTORTED - THEY ARE WATCHING</h1>
+
+    <!-- Your two cows profile picture -->
+    <img src="https://cdn.saucepan.ai/images/JZzBB/full" alt="@Cows" class="profile-pic">
+
+    <div class="followers">
+      9 lost cows have joined the herd 🐮
+    </div>
+
+    <!-- Three Buttons -->
+    <a href="https://saucepan.ai/@Cows" class="btn join-btn">🐮 JOIN THE HERD</a>
+    <a href="https://ko-fi.com/yourkofiname" class="btn kofi-btn">☕ Support on Ko-fi</a>
+    <a href="https://www.instagram.com/green_tea_co/" target="_blank" class="btn insta-btn">📸 Instagram</a>
+
+    <div class="bio">
+      <p>Idk I do request on my Insta @Greenteaco °•°</p>
+      <p>🌟 Proud furry 🌟</p>
+      <p>oh I do mostly male bots, but if you would like any female bot, then just message me or comment on one of my other bots!</p>
+      <p>I mostly do known anime characters. I'm working on generating some images to create my own characters. 😊 I do take requests! If I get any, I'll do them for free 😂😂.</p>
+      <p>👍 she/her</p>
+      <p>I'm working on doing a lot of Demi human bots</p>
+    </div>
+
+    <div class="warning">
+      <strong>⚠️ ADULTS ONLY - MUST BE 18+ TO VIEW ⚠️</strong><br><br>
+      All content contains mature themes for adult audiences only.<br>
+      Some tags may involve taboo relationships, dark themes, and possessive behavior.<br>
+      All characters are adults (18+).
+    </div>
+  </div>
+
+</body>
+</html>
